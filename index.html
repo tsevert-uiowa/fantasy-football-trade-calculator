@@ -46,20 +46,13 @@
             margin-bottom: 12px;
             text-decoration: none;
         }
-        .logo-emblem {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+        .logo-img {
+            width: 48px;
+            height: 48px;
             border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            object-fit: cover;
             border: 2px solid #fbd38d;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-        }
-        .logo-emblem svg {
-            width: 28px;
-            height: 28px;
         }
         .logo {
             font-size: 1.8rem;
@@ -128,9 +121,84 @@
             text-decoration: none;
             font-weight: 700;
             font-size: 1rem;
+            transition: background-color 0.2s ease;
         }
         .cta-btn:hover {
             background-color: #c05621;
+        }
+        /* Gridiron Plus Pop-out Promo Box */
+        .promo-box {
+            background: linear-gradient(135deg, #fffaf0 100%, #feebc8 0%);
+            border: 2px solid #d69e2e;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 6px 15px rgba(214, 158, 46, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .promo-badge {
+            background-color: #d69e2e;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .promo-box h2 {
+            color: #1a365d;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .promo-box p {
+            color: #4a5568;
+            max-width: 700px;
+            margin-bottom: 20px;
+            font-size: 1.02rem;
+        }
+        .promo-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 850px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .benefit-item {
+            background-color: #ffffff;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #2d3748;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .benefit-item::before {
+            content: "✓";
+            color: #38a169;
+            font-weight: 800;
+        }
+        .promo-btn {
+            background-color: #1a365d;
+            color: #fbd38d;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: background-color 0.2s ease;
+        }
+        .promo-btn:hover {
+            background-color: #0f172a;
         }
         .grid-3 {
             display: grid;
@@ -174,10 +242,17 @@
             margin-bottom: 15px;
             color: #0f172a;
         }
+        /* Mobile-Friendly Table Wrapper */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 10px;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            min-width: 600px;
         }
         th, td {
             padding: 12px;
@@ -188,6 +263,10 @@
             background-color: #edf2f7;
             color: #2d3748;
             font-weight: 700;
+            white-space: nowrap;
+        }
+        td {
+            white-space: nowrap;
         }
         .team-badge {
             display: inline-block;
@@ -273,9 +352,8 @@
             .hero h1 {
                 font-size: 1.7rem;
             }
-            th, td {
-                padding: 8px 5px;
-                font-size: 0.85rem;
+            .promo-box {
+                padding: 20px 15px;
             }
         }
     </style>
@@ -289,16 +367,7 @@
     <header>
         <div class="header-container">
             <a href="index.html" class="brand-wrapper">
-                <div class="logo-emblem">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L4 5V11C4 16.55 7.41 21.74 12 23C16.59 21.74 20 16.55 20 11V5L12 2Z" fill="#1e3a8a" stroke="#fbd38d" stroke-width="1.5"/>
-                        <ellipse cx="12" cy="12" rx="6" ry="3.5" transform="rotate(-25 12 12)" fill="#8b5cf6" stroke="#ffffff" stroke-width="1"/>
-                        <path d="M9.5 9.8L14.5 12.2" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>
-                        <path d="M10.7 8.9L11.5 11.2" stroke="#ffffff" stroke-width="0.8"/>
-                        <path d="M12.3 9.7L13.1 12" stroke="#ffffff" stroke-width="0.8"/>
-                        <path d="M13.9 10.5L14.7 12.8" stroke="#ffffff" stroke-width="0.8"/>
-                    </svg>
-                </div>
+                <img src="" alt="Gridiron Ledger Logo" class="logo-img">
                 <span class="logo">Gridiron Ledger</span>
             </a>
             <nav>
@@ -318,6 +387,22 @@
             <h1>Dominate Your Fantasy League with Algorithmic Precision</h1>
             <p>Welcome to Gridiron Ledger, the leading platform for data-backed fantasy football trade evaluations, positional rankings, and weekly waiver wire intelligence. Stop relying on gut feelings and start winning championships.</p>
             <a href="trade-analyzer.html" class="cta-btn">Analyze A Trade Now</a>
+        </section>
+
+        <!-- Gridiron Plus Pop-out Promo Box -->
+        <section class="promo-box">
+            <span class="promo-badge">&#9733; Premium Membership Access</span>
+            <h2>Unlock Gridiron Plus Expert Insights</h2>
+            <p>Get an unfair competitive advantage with proprietary analytics, insider trade breakdowns, and real-time expert models for the remainder of the NFL season.</p>
+            
+            <div class="promo-benefits">
+                <div class="benefit-item">Advanced EPA Trade Calculators</div>
+                <div class="benefit-item">Target Share &amp; Snap Regression Reports</div>
+                <div class="benefit-item">Priority Waiver Wire FAAB Bidding</div>
+                <div class="benefit-item">Zero Ads &amp; Instant Algorithm Updates</div>
+            </div>
+
+            <a href="gridiron-plus.html" class="promo-btn">Explore Gridiron Plus &rarr;</a>
         </section>
 
         <section class="grid-3">
@@ -340,55 +425,57 @@
 
         <section class="rankings-section">
             <h2>Rest-Of-Season (ROS) Power Rankings</h2>
-            <p style="margin-bottom: 15px; color: #4a5568;">Updated weekly based on target share, weighted touches, and projected game script dynamics.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Quarterbacks (QB)</th>
-                        <th>Running Backs (RB)</th>
-                        <th>Wide Receivers (WR)</th>
-                        <th>Tight Ends (TE)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Josh Allen <span class="team-badge">BUF</span></td>
-                        <td>Jahmyr Gibbs <span class="team-badge">DET</span></td>
-                        <td>CeeDee Lamb <span class="team-badge">DAL</span></td>
-                        <td>Brock Bowers <span class="team-badge">LV</span></td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Lamar Jackson <span class="team-badge">BAL</span></td>
-                        <td>Kenneth Walker III <span class="team-badge">KC</span></td>
-                        <td>Puka Nacua <span class="team-badge">LAR</span></td>
-                        <td>Trey McBride <span class="team-badge">ARI</span></td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Jalen Hurts <span class="team-badge">PHI</span></td>
-                        <td>Bijan Robinson <span class="team-badge">ATL</span></td>
-                        <td>Jaxon Smith-Njigba <span class="team-badge">SEA</span></td>
-                        <td>George Kittle <span class="team-badge">SF</span></td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td>Patrick Mahomes <span class="team-badge">KC</span></td>
-                        <td>Christian McCaffrey <span class="team-badge">SF</span></td>
-                        <td>Ja'Marr Chase <span class="team-badge">CIN</span></td>
-                        <td>Sam LaPorta <span class="team-badge">DET</span></td>
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td>Joe Burrow <span class="team-badge">CIN</span></td>
-                        <td>Jonathan Taylor <span class="team-badge">IND</span></td>
-                        <td>Amon-Ra St. Brown <span class="team-badge">DET</span></td>
-                        <td>Mark Andrews <span class="team-badge">BAL</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <p style="margin-bottom: 15px; color: #4a5568;">Updated weekly based on target share, weighted touches, and projected game script dynamics. Scroll horizontally on mobile to view all positions.</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Quarterbacks (QB)</th>
+                            <th>Running Backs (RB)</th>
+                            <th>Wide Receivers (WR)</th>
+                            <th>Tight Ends (TE)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Josh Allen <span class="team-badge">BUF</span></td>
+                            <td>Jahmyr Gibbs <span class="team-badge">DET</span></td>
+                            <td>CeeDee Lamb <span class="team-badge">DAL</span></td>
+                            <td>Brock Bowers <span class="team-badge">LV</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Lamar Jackson <span class="team-badge">BAL</span></td>
+                            <td>Kenneth Walker III <span class="team-badge">KC</span></td>
+                            <td>Puka Nacua <span class="team-badge">LAR</span></td>
+                            <td>Trey McBride <span class="team-badge">ARI</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Jalen Hurts <span class="team-badge">PHI</span></td>
+                            <td>Bijan Robinson <span class="team-badge">ATL</span></td>
+                            <td>Jaxon Smith-Njigba <span class="team-badge">SEA</span></td>
+                            <td>George Kittle <span class="team-badge">SF</span></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Patrick Mahomes <span class="team-badge">KC</span></td>
+                            <td>Christian McCaffrey <span class="team-badge">SF</span></td>
+                            <td>Ja'Marr Chase <span class="team-badge">CIN</span></td>
+                            <td>Sam LaPorta <span class="team-badge">DET</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Joe Burrow <span class="team-badge">CIN</span></td>
+                            <td>Jonathan Taylor <span class="team-badge">IND</span></td>
+                            <td>Amon-Ra St. Brown <span class="team-badge">DET</span></td>
+                            <td>Mark Andrews <span class="team-badge">BAL</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section class="team-section">
